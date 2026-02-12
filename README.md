@@ -24,6 +24,7 @@ ThreatCollab bridges the gap between individual analyst findings and team-wide s
 │  Submits    │     │   Reviews   │     │  (Accepted) │
 │   Event     │     │  & Approves │     │   Events    │
 └─────────────┘     └─────────────┘     └─────────────┘
+
        │                                       │
        ▼                                       ▼
 ┌─────────────┐                        ┌─────────────┐

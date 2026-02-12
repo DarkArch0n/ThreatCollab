@@ -13,7 +13,7 @@ app.use(express.json());
 // Initialize SQLite database
 const db = new Database(path.join(__dirname, 'threatcollab.db'));
 
-// Create tables
+// Create tables with forensic artifact fields
 db.exec(`
   CREATE TABLE IF NOT EXISTS artifacts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,8 +21,50 @@ db.exec(`
     value TEXT NOT NULL,
     description TEXT,
     source TEXT,
-    severity TEXT DEFAULT 'medium',
+    severity TEXT DEFAULT 'pending',
     tags TEXT,
+    
+    -- Universal fields
+    timestamp TEXT,
+    host TEXT,
+    ip_address TEXT,
+    comment TEXT,
+    
+    -- Network connection fields
+    source_port INTEGER,
+    destination_port INTEGER,
+    destination_ip TEXT,
+    domain_name TEXT,
+    dns_query_type TEXT,
+    dns_response TEXT,
+    
+    -- Process fields
+    pid INTEGER,
+    ppid INTEGER,
+    parent_process TEXT,
+    image_path TEXT,
+    command_line TEXT,
+    
+    -- File fields
+    file_path TEXT,
+    file_name TEXT,
+    file_size INTEGER,
+    sha256 TEXT,
+    md5 TEXT,
+    
+    -- Registry fields
+    registry_key TEXT,
+    registry_value TEXT,
+    registry_data TEXT,
+    operation TEXT,
+    
+    -- Named pipe fields
+    pipe_name TEXT,
+    process_name TEXT,
+    
+    -- Metadata JSON for additional fields
+    metadata TEXT,
+    
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
@@ -40,6 +82,8 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_artifacts_type ON artifacts(type);
   CREATE INDEX IF NOT EXISTS idx_artifacts_value ON artifacts(value);
+  CREATE INDEX IF NOT EXISTS idx_artifacts_host ON artifacts(host);
+  CREATE INDEX IF NOT EXISTS idx_artifacts_timestamp ON artifacts(timestamp);
 `);
 
 // API Routes
@@ -81,15 +125,46 @@ app.get('/api/artifacts/:id', (req, res) => {
 // Create new artifact
 app.post('/api/artifacts', (req, res) => {
   try {
-    const { type, value, description, source, severity, tags } = req.body;
+    const {
+      type, value, description, source, severity, tags,
+      // Universal fields
+      timestamp, host, ip_address, comment,
+      // Network fields
+      source_port, destination_port, destination_ip, domain_name, dns_query_type, dns_response,
+      // Process fields
+      pid, ppid, parent_process, image_path, command_line,
+      // File fields
+      file_path, file_name, file_size, sha256, md5,
+      // Registry fields
+      registry_key, registry_value, registry_data, operation,
+      // Named pipe fields
+      pipe_name, process_name,
+      // Additional metadata
+      metadata
+    } = req.body;
 
     if (!type || !value) {
       return res.status(400).json({ error: 'Type and value are required' });
     }
 
     const stmt = db.prepare(`
-      INSERT INTO artifacts (type, value, description, source, severity, tags)
-      VALUES (?, ?, ?, ?, ?, ?)
+      INSERT INTO artifacts (
+        type, value, description, source, severity, tags,
+        timestamp, host, ip_address, comment,
+        source_port, destination_port, destination_ip, domain_name, dns_query_type, dns_response,
+        pid, ppid, parent_process, image_path, command_line,
+        file_path, file_name, file_size, sha256, md5,
+        registry_key, registry_value, registry_data, operation,
+        pipe_name, process_name, metadata
+      ) VALUES (
+        ?, ?, ?, ?, ?, ?,
+        ?, ?, ?, ?,
+        ?, ?, ?, ?, ?, ?,
+        ?, ?, ?, ?, ?,
+        ?, ?, ?, ?, ?,
+        ?, ?, ?, ?,
+        ?, ?, ?
+      )
     `);
 
     const result = stmt.run(
@@ -97,8 +172,35 @@ app.post('/api/artifacts', (req, res) => {
       value,
       description || null,
       source || null,
-      severity || 'medium',
-      tags ? JSON.stringify(tags) : null
+      severity || 'pending',
+      tags ? JSON.stringify(tags) : null,
+      timestamp || null,
+      host || null,
+      ip_address || null,
+      comment || null,
+      source_port || null,
+      destination_port || null,
+      destination_ip || null,
+      domain_name || null,
+      dns_query_type || null,
+      dns_response || null,
+      pid || null,
+      ppid || null,
+      parent_process || null,
+      image_path || null,
+      command_line || null,
+      file_path || null,
+      file_name || null,
+      file_size || null,
+      sha256 || null,
+      md5 || null,
+      registry_key || null,
+      registry_value || null,
+      registry_data || null,
+      operation || null,
+      pipe_name || null,
+      process_name || null,
+      metadata || null
     );
 
     // Auto-correlate with existing artifacts
@@ -166,7 +268,7 @@ app.get('/api/correlations', (req, res) => {
   }
 });
 
-// Auto-correlation function
+// Auto-correlation function for forensic artifacts
 function autoCorrelate(newArtifact) {
   const existingArtifacts = db.prepare('SELECT * FROM artifacts WHERE id != ?').all(newArtifact.id);
 
@@ -174,44 +276,73 @@ function autoCorrelate(newArtifact) {
     let correlationType = null;
     let confidence = 0;
 
-    // Same type correlation
-    if (existing.type === newArtifact.type) {
-      correlationType = 'same_type';
-      confidence = 0.3;
-    }
-
-    // Value similarity (basic substring matching)
-    if (existing.value.includes(newArtifact.value) || newArtifact.value.includes(existing.value)) {
-      correlationType = 'value_similarity';
+    // Same host correlation
+    if (existing.host && newArtifact.host && existing.host === newArtifact.host) {
+      correlationType = 'same_host';
       confidence = 0.7;
     }
 
-    // IP in same subnet (basic /24 check)
-    if (existing.type === 'ip' && newArtifact.type === 'ip') {
-      const existingParts = existing.value.split('.');
-      const newParts = newArtifact.value.split('.');
-      if (existingParts.slice(0, 3).join('.') === newParts.slice(0, 3).join('.')) {
-        correlationType = 'same_subnet';
+    // Same process (PID on same host)
+    if (existing.pid && newArtifact.pid && existing.pid === newArtifact.pid && 
+        existing.host === newArtifact.host) {
+      correlationType = 'same_process';
+      confidence = 0.9;
+    }
+
+    // Parent-child process relationship
+    if (existing.pid && newArtifact.ppid && existing.pid === newArtifact.ppid &&
+        existing.host === newArtifact.host) {
+      correlationType = 'parent_process';
+      confidence = 0.95;
+    }
+
+    // Same SHA256 hash
+    if (existing.sha256 && newArtifact.sha256 && existing.sha256 === newArtifact.sha256) {
+      correlationType = 'same_file_hash';
+      confidence = 1.0;
+    }
+
+    // Network connection to/from same IP
+    if (existing.destination_ip && newArtifact.ip_address === existing.destination_ip) {
+      correlationType = 'network_connection';
+      confidence = 0.8;
+    }
+
+    // Same domain
+    if (existing.domain_name && newArtifact.domain_name && 
+        existing.domain_name === newArtifact.domain_name) {
+      correlationType = 'same_domain';
+      confidence = 0.8;
+    }
+
+    // Same registry key
+    if (existing.registry_key && newArtifact.registry_key &&
+        existing.registry_key === newArtifact.registry_key) {
+      correlationType = 'same_registry_key';
+      confidence = 0.85;
+    }
+
+    // Same named pipe
+    if (existing.pipe_name && newArtifact.pipe_name &&
+        existing.pipe_name === newArtifact.pipe_name) {
+      correlationType = 'same_pipe';
+      confidence = 0.9;
+    }
+
+    // Same command line pattern
+    if (existing.command_line && newArtifact.command_line) {
+      const existCmd = existing.command_line.toLowerCase();
+      const newCmd = newArtifact.command_line.toLowerCase();
+      if (existCmd.includes(newCmd) || newCmd.includes(existCmd)) {
+        correlationType = 'similar_command';
         confidence = 0.6;
       }
     }
 
-    // Domain/URL relationship
-    if ((existing.type === 'domain' && newArtifact.type === 'url') ||
-        (existing.type === 'url' && newArtifact.type === 'domain')) {
-      if (newArtifact.value.includes(existing.value) || existing.value.includes(newArtifact.value)) {
-        correlationType = 'domain_url_relationship';
-        confidence = 0.8;
-      }
-    }
-
-    // Hash correlation (same file hash types)
-    if (['md5', 'sha1', 'sha256'].includes(existing.type) && 
-        ['md5', 'sha1', 'sha256'].includes(newArtifact.type) &&
-        existing.type !== newArtifact.type &&
-        existing.source === newArtifact.source) {
-      correlationType = 'same_file_hash';
-      confidence = 0.9;
+    // Same type general correlation
+    if (!correlationType && existing.type === newArtifact.type) {
+      correlationType = 'same_type';
+      confidence = 0.3;
     }
 
     if (correlationType && confidence > 0.25) {
