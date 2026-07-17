@@ -5,7 +5,7 @@
 
 .settings-page h2 {
   margin: 0 0 24px 0;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 1.5rem;
 }
 
@@ -22,8 +22,8 @@
 }
 
 .settings-section {
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
@@ -31,11 +31,11 @@
 
 .settings-section h3 {
   margin: 0 0 20px 0;
-  color: #89b4fa;
+  color: var(--accent);
   font-size: 1rem;
   font-weight: 600;
   padding-bottom: 12px;
-  border-bottom: 1px solid #313244;
+  border-bottom: 1px solid var(--border);
 }
 
 .setting-item {
@@ -43,7 +43,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 0;
-  border-bottom: 1px solid #313244;
+  border-bottom: 1px solid var(--border);
 }
 
 .setting-item:last-child {
@@ -61,7 +61,7 @@
 
 .setting-info label {
   display: block;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.95rem;
   font-weight: 500;
   margin-bottom: 4px;
@@ -69,17 +69,17 @@
 
 .setting-info p {
   margin: 0;
-  color: #6c7086;
+  color: var(--text-dim);
   font-size: 0.85rem;
 }
 
 .setting-item select,
 .setting-item input[type="number"] {
   padding: 8px 12px;
-  background: #11111b;
-  border: 1px solid #313244;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.9rem;
   min-width: 180px;
 }
@@ -87,7 +87,7 @@
 .setting-item select:focus,
 .setting-item input:focus {
   outline: none;
-  border-color: #89b4fa;
+  border-color: var(--accent);
 }
 
 /* Toggle Switch */
@@ -111,7 +111,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #313244;
+  background-color: var(--border);
   transition: 0.3s;
   border-radius: 28px;
 }
@@ -123,18 +123,18 @@
   width: 20px;
   left: 4px;
   bottom: 4px;
-  background-color: #6c7086;
+  background-color: var(--text-dim);
   transition: 0.3s;
   border-radius: 50%;
 }
 
 .toggle input:checked + .toggle-slider {
-  background-color: rgba(137, 180, 250, 0.3);
+  background-color: rgba(var(--accent-rgb), 0.3);
 }
 
 .toggle input:checked + .toggle-slider:before {
   transform: translateX(24px);
-  background-color: #89b4fa;
+  background-color: var(--accent);
 }
 
 .about-info {
@@ -144,27 +144,27 @@
 
 .about-info p {
   margin: 4px 0;
-  color: #a6adc8;
+  color: var(--text-muted);
 }
 
 .about-info p strong {
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 1.1rem;
 }
 
 .about-desc {
   margin-top: 12px !important;
-  color: #6c7086 !important;
+  color: var(--text-dim) !important;
   font-size: 0.9rem;
 }
 
 .save-btn {
   width: 100%;
   padding: 14px 24px;
-  background: linear-gradient(135deg, #89b4fa 0%, #74c7ec 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   border: none;
   border-radius: 8px;
-  color: #11111b;
+  color: var(--on-accent);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -173,5 +173,60 @@
 
 .save-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(137, 180, 250, 0.3);
+  box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.3);
 }
+
+/* Theme picker */
+.theme-setting {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.theme-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.theme-option.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+}
+
+.theme-swatch {
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--border);
+}
+
+.theme-swatch span {
+  flex: 1;
+}
+
+.theme-name {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+

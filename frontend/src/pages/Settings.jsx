@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import './Settings.css';
+import { THEMES, applyTheme } from '../theme';
 
 export default function Settings() {
   const [settings, setSettings] = useState({
+    theme: localStorage.getItem('threatcollab_theme') || 'mocha',
     timezone: 'UTC',
     autoCorrelation: true,
     notifyOnSubmit: true,
@@ -21,10 +23,18 @@ export default function Settings() {
     setSaved(false);
   };
 
+  const handleThemeSelect = (themeId) => {
+    setSettings(prev => ({ ...prev, theme: themeId }));
+    applyTheme(themeId);
+    localStorage.setItem('threatcollab_theme', themeId);
+    setSaved(false);
+  };
+
   const handleSave = (e) => {
     e.preventDefault();
     // In a real app, this would save to the backend
     localStorage.setItem('threatcollab_settings', JSON.stringify(settings));
+    localStorage.setItem('threatcollab_theme', settings.theme);
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
   };
@@ -40,6 +50,35 @@ export default function Settings() {
       )}
 
       <form onSubmit={handleSave}>
+        <div className="settings-section">
+          <h3>Appearance</h3>
+
+          <div className="setting-item theme-setting">
+            <div className="setting-info">
+              <label>Color Theme</label>
+              <p>Choose the color scheme used across the app</p>
+            </div>
+          </div>
+          <div className="theme-grid">
+            {THEMES.map((theme) => (
+              <button
+                type="button"
+                key={theme.id}
+                className={`theme-option ${settings.theme === theme.id ? 'selected' : ''}`}
+                onClick={() => handleThemeSelect(theme.id)}
+                aria-pressed={settings.theme === theme.id}
+              >
+                <span className="theme-swatch">
+                  {theme.swatch.map((c, i) => (
+                    <span key={i} style={{ background: c }} />
+                  ))}
+                </span>
+                <span className="theme-name">{theme.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="settings-section">
           <h3>General</h3>
           

@@ -14,7 +14,7 @@
 
 .review-header h2 {
   margin: 0;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 1.5rem;
 }
 
@@ -25,27 +25,27 @@
 
 .review-controls select {
   padding: 8px 12px;
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 .refresh-btn {
   padding: 8px 16px;
-  background: #313244;
+  background: var(--border);
   border: none;
   border-radius: 8px;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.85rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .refresh-btn:hover {
-  background: #45475a;
+  background: var(--border-strong);
 }
 
 .loading-state {
@@ -53,16 +53,16 @@
   flex-direction: column;
   align-items: center;
   padding: 80px;
-  background: #1e1e2e;
+  background: var(--surface);
   border-radius: 12px;
-  border: 1px solid #313244;
+  border: 1px solid var(--border);
 }
 
 .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #313244;
-  border-top-color: #89b4fa;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -73,7 +73,7 @@
 
 .loading-state p {
   margin-top: 16px;
-  color: #a6adc8;
+  color: var(--text-muted);
 }
 
 .review-layout {
@@ -95,10 +95,10 @@
   flex-direction: column;
   align-items: center;
   padding: 60px;
-  background: #1e1e2e;
+  background: var(--surface);
   border-radius: 12px;
-  border: 1px solid #313244;
-  color: #6c7086;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
 }
 
 .empty-icon {
@@ -107,8 +107,8 @@
 }
 
 .ticket-card {
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
   cursor: pointer;
@@ -116,13 +116,13 @@
 }
 
 .ticket-card:hover {
-  border-color: #45475a;
-  background: #181825;
+  border-color: var(--border-strong);
+  background: var(--bg-alt);
 }
 
 .ticket-card.selected {
-  border-color: #89b4fa;
-  box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2);
 }
 
 .ticket-header {
@@ -135,7 +135,7 @@
 .ticket-type {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #89b4fa;
+  color: var(--accent);
   text-transform: uppercase;
 }
 
@@ -151,7 +151,7 @@
 .ticket-value {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.9rem;
-  color: #f5e0dc;
+  color: var(--code-text);
   padding: 8px;
   background: rgba(0, 0, 0, 0.2);
   border-radius: 6px;
@@ -163,12 +163,12 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.8rem;
-  color: #6c7086;
+  color: var(--text-dim);
 }
 
 .ticket-detail {
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
 }
@@ -179,12 +179,12 @@
   align-items: center;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #313244;
+  border-bottom: 1px solid var(--border);
 }
 
 .detail-header h3 {
   margin: 0;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 1.1rem;
 }
 
@@ -195,10 +195,10 @@
 
 .detail-actions select {
   padding: 6px 10px;
-  background: #11111b;
-  border: 1px solid #313244;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.85rem;
 }
 
@@ -225,7 +225,7 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #6c7086;
+  color: var(--text-dim);
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -233,13 +233,13 @@
 
 .detail-value {
   font-size: 0.95rem;
-  color: #cdd6f4;
+  color: var(--text);
 }
 
 .detail-value.code {
   font-family: 'JetBrains Mono', monospace;
   padding: 8px 12px;
-  background: #11111b;
+  background: var(--bg);
   border-radius: 6px;
   word-break: break-all;
 }
@@ -248,10 +248,10 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8rem;
   padding: 12px;
-  background: #11111b;
+  background: var(--bg);
   border-radius: 6px;
   overflow-x: auto;
-  color: #a6adc8;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -260,7 +260,7 @@
   gap: 12px;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid #313244;
+  border-top: 1px solid var(--border);
 }
 
 .action-btn {
@@ -310,7 +310,7 @@
   align-items: center;
   justify-content: center;
   height: 400px;
-  color: #6c7086;
+  color: var(--text-dim);
 }
 
 .no-selection span {

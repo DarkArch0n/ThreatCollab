@@ -14,7 +14,7 @@
 
 .timeline-header h2 {
   margin: 0;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 1.5rem;
 }
 
@@ -26,17 +26,17 @@
 
 .view-toggle {
   display: flex;
-  background: #1e1e2e;
+  background: var(--surface);
   border-radius: 8px;
   padding: 4px;
-  border: 1px solid #313244;
+  border: 1px solid var(--border);
 }
 
 .view-toggle button {
   padding: 8px 16px;
   background: transparent;
   border: none;
-  color: #6c7086;
+  color: var(--text-dim);
   font-size: 0.85rem;
   cursor: pointer;
   border-radius: 6px;
@@ -44,33 +44,33 @@
 }
 
 .view-toggle button.active {
-  background: #89b4fa;
-  color: #11111b;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .timeline-controls select {
   padding: 8px 12px;
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 .refresh-btn {
   padding: 8px 16px;
-  background: #313244;
+  background: var(--border);
   border: none;
   border-radius: 8px;
-  color: #cdd6f4;
+  color: var(--text);
   font-size: 0.85rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .refresh-btn:hover {
-  background: #45475a;
+  background: var(--border-strong);
 }
 
 .loading-state,
@@ -80,16 +80,16 @@
   align-items: center;
   justify-content: center;
   padding: 80px;
-  background: #1e1e2e;
+  background: var(--surface);
   border-radius: 12px;
-  border: 1px solid #313244;
+  border: 1px solid var(--border);
 }
 
 .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #313244;
-  border-top-color: #89b4fa;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -101,7 +101,7 @@
 .loading-state p,
 .empty-state p {
   margin-top: 16px;
-  color: #a6adc8;
+  color: var(--text-muted);
 }
 
 .empty-icon {
@@ -109,7 +109,7 @@
 }
 
 .empty-hint {
-  color: #6c7086;
+  color: var(--text-dim);
   font-size: 0.875rem;
 }
 
@@ -125,7 +125,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(180deg, #89b4fa 0%, #74c7ec 50%, #94e2d5 100%);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
   transform: translateX(-50%);
 }
 
@@ -155,7 +155,7 @@
   border-radius: 50%;
   top: 20px;
   z-index: 1;
-  box-shadow: 0 0 0 4px #11111b;
+  box-shadow: 0 0 0 4px var(--bg);
 }
 
 .timeline-item.left .timeline-dot {
@@ -167,8 +167,8 @@
 }
 
 .timeline-card {
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -199,7 +199,7 @@
 
 .card-timestamp {
   font-size: 0.8rem;
-  color: #6c7086;
+  color: var(--text-dim);
   margin-bottom: 8px;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -207,7 +207,7 @@
 .card-value {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.9rem;
-  color: #f5e0dc;
+  color: var(--code-text);
   padding: 8px;
   background: rgba(0, 0, 0, 0.2);
   border-radius: 6px;
@@ -217,20 +217,20 @@
 .card-host {
   margin-top: 8px;
   font-size: 0.8rem;
-  color: #a6adc8;
+  color: var(--text-muted);
 }
 
 .card-description {
   margin-top: 8px;
   font-size: 0.85rem;
-  color: #a6adc8;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
 /* Flat Timeline */
 .timeline-flat {
-  background: #1e1e2e;
-  border: 1px solid #313244;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -241,22 +241,22 @@
 }
 
 .timeline-flat th {
-  background: #11111b;
+  background: var(--bg);
   padding: 14px 16px;
   text-align: left;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #89b4fa;
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid #313244;
+  border-bottom: 1px solid var(--border);
 }
 
 .timeline-flat td {
   padding: 14px 16px;
-  border-bottom: 1px solid #313244;
+  border-bottom: 1px solid var(--border);
   font-size: 0.9rem;
-  color: #cdd6f4;
+  color: var(--text);
 }
 
 .timeline-flat tr:last-child td {
@@ -264,13 +264,13 @@
 }
 
 .timeline-flat tr:hover td {
-  background: rgba(137, 180, 250, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
 }
 
 .timestamp-cell {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8rem;
-  color: #6c7086;
+  color: var(--text-dim);
   white-space: nowrap;
 }
 
